@@ -7,9 +7,9 @@ library(data.table)
 cov <- fread('../data/processed_data/processed_covariates_blood_chem_la.csv')
 protein <- fread('../data/processed_data/processed_blood_chem_la.csv')
 
-drug_list <- paste(c('A10BA', 'A02BC', 'C10AA'), "_bf", sep = "")
-drug_list2 <- paste(c('A10BA', 'A02BC', 'C10AA'), "_af", sep = "")
-drug_list3 <- c('A10BA', 'A02BC', 'C10AA')
+drug_list <- paste(c('C09AA', 'A02BC', 'C10AA'), "_bf", sep = "")
+drug_list2 <- paste(c('C09AA', 'A02BC', 'C10AA'), "_af", sep = "")
+drug_list3 <- c('C09AA', 'A02BC', 'C10AA')
 
 columns <- c("index", "Estimate", "Std..Error", 't-value', 'Pr...t..', 'nrow', 'omics', 'drugs')
 results1 <- data.frame(matrix(nrow = 0, ncol = length(columns))) 
@@ -34,18 +34,18 @@ for (k in 1:length(drug_list)) {
     for (i in 1:length(cols)) {
       outcome <- cols[i]
       print(outcome)
-        if (drug_list3[k] == 'A10BA') {
+        if (drug_list3[k] == 'C09AA') {
             temp1=na.omit(subset(dt,select=c(outcome,drug_list[k],"age","gender","center","PC1","PC2","edu_yrs","tdi","bmi","waist_hip_ratio","current_smk","log_alcohol_weekly_g", 'A02BC_bf', 'C10AA_bf', 'status')))
             cov1="age + gender + as.factor(center) + PC1 + PC2 + as.factor(edu_yrs) + tdi + bmi + waist_hip_ratio + current_smk + log_alcohol_weekly_g + A02BC_bf + C10AA_bf"
         } else if (drug_list3[k] == 'A02BC') {
           temp1=na.omit(subset(dt,select=c(outcome,drug_list[k],"age","gender","center","PC1","PC2","edu_yrs","tdi","bmi","waist_hip_ratio","current_smk","log_alcohol_weekly_g", 'A10BA_bf', 'C10AA_bf', 'status')))
-            cov1="age + gender + as.factor(center) + PC1 + PC2 + as.factor(edu_yrs) + tdi + bmi + waist_hip_ratio + current_smk + log_alcohol_weekly_g + A10BA_bf + C10AA_bf"
+            cov1="age + gender + as.factor(center) + PC1 + PC2 + as.factor(edu_yrs) + tdi + bmi + waist_hip_ratio + current_smk + log_alcohol_weekly_g + C09AA_bf + C10AA_bf"
         } else if (drug_list3[k] == 'C10AA') {
             temp1=na.omit(subset(dt,select=c(outcome,drug_list[k],"age","gender","center","PC1","PC2","edu_yrs","tdi","bmi","waist_hip_ratio","current_smk","log_alcohol_weekly_g", 'A10BA_bf', 'A02BC_bf', 'status')))
-            cov1="age + gender + as.factor(center) + PC1 + PC2 + as.factor(edu_yrs) + tdi + bmi + waist_hip_ratio + current_smk + log_alcohol_weekly_g + A10BA_bf + A02BC_bf"
+            cov1="age + gender + as.factor(center) + PC1 + PC2 + as.factor(edu_yrs) + tdi + bmi + waist_hip_ratio + current_smk + log_alcohol_weekly_g + C09AA_bf + A02BC_bf"
         } else{
             temp1=na.omit(subset(dt,select=c(outcome,drug_list[k],"age","gender","center","PC1","PC2","edu_yrs","tdi","bmi","waist_hip_ratio","current_smk","log_alcohol_weekly_g", 'A10BA_bf', 'A02BC_bf', 'C10AA_bf', 'status')))
-            cov1="age + gender + as.factor(center) + PC1 + PC2 + as.factor(edu_yrs) + tdi + bmi + waist_hip_ratio + current_smk + log_alcohol_weekly_g + A10BA_bf + A02BC_bf + C10AA_bf"
+            cov1="age + gender + as.factor(center) + PC1 + PC2 + as.factor(edu_yrs) + tdi + bmi + waist_hip_ratio + current_smk + log_alcohol_weekly_g + C09AA_bf + A02BC_bf + C10AA_bf"
         } 
       temp1$status <- as.factor(temp1$status)
       temp1$status <- relevel(temp1$status, ref = 1)
