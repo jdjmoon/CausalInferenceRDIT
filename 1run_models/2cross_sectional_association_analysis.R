@@ -5,7 +5,7 @@ library(data.table)
 cov <- fread('../data/processed_data/processed_covariates_blood_chem_ca.csv')
 protein <- fread('../data/processed_data/processed_blood_chem_ca.csv')
 
-drug_list <- c('A10BA_bf', 'A02BC_bf', 'C10AA_bf')
+drug_list <- c('C09AA_bf', 'A02BC_bf', 'C10AA_bf')
 
 cov1 <- "age + gender + as.factor(center) + PC1 + PC2 + bmi + waist_hip_ratio"
 columns <- c("index", "Estimate", "Std..Error", 't-value', 'Pr...t..', 'nrow', 'drugs', 'omics') 
@@ -21,12 +21,12 @@ for (j in 1:length(drug_list)) {
     for (i in 1:length(cols)) {
         outcome <- cols[i]
         print(outcome)
-        if (drug == 'A10BA_bf') {
+        if (drug == 'C09AA_bf') {
           temp1 <- na.omit(subset(dt, select=c(outcome,drug,"age","gender","center","PC1","PC2","edu_yrs","tdi","bmi","waist_hip_ratio","current_smk","log_alcohol_weekly_g", 'A02BC_bf', 'C10AA_bf')))
         } else if (drug == 'A02BC_bf') {
-          temp1 <- na.omit(subset(dt, select=c(outcome,drug,"age","gender","center","PC1","PC2","edu_yrs","tdi","bmi","waist_hip_ratio","current_smk","log_alcohol_weekly_g", 'A10BA_bf', 'C10AA_bf')))
+          temp1 <- na.omit(subset(dt, select=c(outcome,drug,"age","gender","center","PC1","PC2","edu_yrs","tdi","bmi","waist_hip_ratio","current_smk","log_alcohol_weekly_g", 'C09AA_bf', 'C10AA_bf')))
         } else if (drug == 'C10AA_bf') {
-            temp1 <- na.omit(subset(dt, select=c(outcome,drug,"age","gender","center","PC1","PC2","edu_yrs","tdi","bmi","waist_hip_ratio","current_smk","log_alcohol_weekly_g", 'A10BA_bf', 'A02BC_bf')))
+            temp1 <- na.omit(subset(dt, select=c(outcome,drug,"age","gender","center","PC1","PC2","edu_yrs","tdi","bmi","waist_hip_ratio","current_smk","log_alcohol_weekly_g", 'C09AA_bf', 'A02BC_bf')))
         } else {
             temp1 <- na.omit(subset(dt, select=c(outcome,drug,"age","gender","center","PC1","PC2","edu_yrs","tdi","bmi","waist_hip_ratio","current_smk","log_alcohol_weekly_g", 'A10BA_bf', 'A02BC_bf', 'C10AA_bf')))
         }
