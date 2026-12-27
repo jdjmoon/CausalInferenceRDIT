@@ -32,7 +32,7 @@ The repository is organized into the following directories:
 
 ## Enviornment
 - Python version: 3.8.8
-- R version: 4.3.3
+- R version: 4.4.3
 
 ### Install environment
 ```
