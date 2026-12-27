@@ -1,7 +1,10 @@
 install.packages(c(
   "tidyverse",
   "data.table",
-  "remotes"
+  "remotes",
+  "MendelianRandomization",
+  "MRPRESSO",
+  "coloc"
 ))
 
 # Install GitHub packages
