@@ -14,7 +14,7 @@ def rd(drugs):
     cov = pd.read_csv('../data/covariate_related_data/covariates.csv', low_memory = False)
     cov = cov.rename(columns = {'f.eid': 'eid'})
     
-    years = [0.5, 1, 3, 5]
+    years = [0.5, 1, 5]
     not_working = []
 
     covariates = ['age', 'gender', 'center', 'PC1', 'PC2', 'bmi', 'waist_hip_ratio']
