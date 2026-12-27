@@ -22,9 +22,9 @@ The repository is organized into the following directories:
   - [rdit_power_analysis](1run_models/06rdit_power_analysis.py): Runs power analysis for the RDiT model.
   - [two_sample_MR_NMR_Metabolomics.R](1run_models/07two_sample_MR_NMR_Metabolomics.R): Conducts Mendelian Randomization (MR) analysis for NMR metabolites.
   - [two_sample_MR_Olink_Protein.R](1run_models/08two_sample_MR_Olink_Protein.R): Conducts MR analysis for proteins measured on the Olink platform.
-  - The Regression Discontinuity in Time (RDiT) model applies [rdroubst package](https://github.com/rdpackages/rdrobust/tree/master).
   - [rdit_bandwidth_analysis](1run_models/09bandwidth_sensitivity.py): Runs bandwidth analysis of 0.5, 1, and 5 years for the RDiT model.
   - [rdit_donut_analysis](1run_models/10donut_analysis.py): Runs donut analysis for the RDiT model.
+  - The Regression Discontinuity in Time (RDiT) model applies [rdroubst package](https://github.com/rdpackages/rdrobust/tree/master).
   - The power analysis for the RDiT model utilizes [rdpower packge](https://rdpackages.github.io/rdpower/).
   - The Mendelian Randomization model uses [TwoSampleMR](https://mrcieu.github.io/TwoSampleMR/).
   
