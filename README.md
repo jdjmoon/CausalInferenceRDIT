@@ -31,7 +31,7 @@ The repository is organized into the following directories:
 - [result](result): Folder to save result from 1run_models
 
 ## Enviornment
-- Python version: 3.8.8
+- Python version: 3.12.12
 - R version: 4.4.3
 
 ### Install environment
