@@ -28,6 +28,7 @@ The repository is organized into the following directories:
   - [run_covariate_analysis](1run_models/12covariate_analysis.py): Runs covaraite continuity analysis.
   - [run_mr_analysis](1run_models/mr): Runs MR analysis.
   - [run_coloc_analysis](1run_models/coloc): Runs Coloc analysis.
+  - [run_stratified_analysis](1run_models/13rdit_stratified_analysis.py): Runs stratified analysis for RDiT model.
   - The Regression Discontinuity in Time (RDiT) model applies [rdroubst package](https://github.com/rdpackages/rdrobust/tree/master).
   - The power analysis for the RDiT model utilizes [rdpower packge](https://rdpackages.github.io/rdpower/).
   - The Mendelian Randomization model uses [TwoSampleMR](https://mrcieu.github.io/TwoSampleMR/).
