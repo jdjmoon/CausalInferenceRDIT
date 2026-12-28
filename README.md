@@ -1,4 +1,4 @@
-# Causal Inference of Drug Effects on Metabolomics and Proteomics in UK Biobank
+# A biobank-scale atlas of drug-affected plasma metabolites and proteins 
 
 ## Description
 This repository contains the downstream analysis for the paper  "﻿Causal Inference of Drug Effects on Metabolomics and Proteomics in UK Biobank". 
